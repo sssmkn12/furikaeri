@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>個別面談アンケート — かんな</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:       #1c1c1e;
+    --sub:       #6b6b78;
+    --rule:      #e2e0db;
+    --bg:        #faf9f7;
+    --surface:   #ffffff;
+    --why-hue:   #c8b8d4;   /* why. — 淡紫 */
+    --why-deep:  #7a5f90;
+    --why-light: #f3eff8;
+    --col-hue:   #f7c5c5;   /* colorip — 淡珊瑚 */
+    --col-deep:  #c96b6b;
+    --col-light: #fff4f4;
+    --green:     #6aab84;
+    --green-bg:  #eef7f1;
+    --red:       #c96b6b;
+    --red-bg:    #fff0f0;
+    --amber:     #c49a3e;
+    --amber-bg:  #fdf6e3;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 300;
+    font-size: 14px;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Layout ── */
+  .page {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 48px 24px 96px;
+  }
+
+  /* ── Header ── */
+  .header {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 48px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .header-eyebrow {
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--sub);
+  }
+  .header-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    font-weight: 400;
+    letter-spacing: .01em;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+  .header-meta {
+    font-size: 12px;
+    color: var(--sub);
+    margin-top: 4px;
+  }
+
+  /* ── Section ── */
+  .section {
+    margin-bottom: 44px;
+  }
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--sub);
+    margin-bottom: 10px;
+  }
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 18px;
+    height: 1px;
+    background: var(--sub);
+  }
+  .section-title {
+    font-size: 17px;
+    font-weight: 500;
+    margin-bottom: 14px;
+    line-height: 1.5;
+  }
+
+  /* ── Card ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 22px 24px;
+    margin-bottom: 14px;
+  }
+  .card p {
+    margin-bottom: 6px;
+  }
+  .card p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* ── Bullet list ── */
+  .blist {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .blist li {
+    display: block;
+    padding-left: 18px;
+    position: relative;
+  }
+  .blist li::before {
+    content: '◆';
+    font-size: 7px;
+    position: absolute;
+    left: 0;
+    top: 7px;
+    color: var(--sub);
+  }
+
+  /* ── Brand badge ── */
+  .brand-why {
+    display: inline-block;
+    background: var(--why-light);
+    color: var(--why-deep);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .06em;
+    padding: 2px 9px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+  }
+  .brand-col {
+    display: inline-block;
+    background: var(--col-light);
+    color: var(--col-deep);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .06em;
+    padding: 2px 9px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+  }
+
+  /* ── KPI grid ── */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  @media (max-width: 520px) {
+    .kpi-grid { grid-template-columns: 1fr; }
+  }
+
+  .kpi-card {
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .kpi-card.hit {
+    background: var(--green-bg);
+    border: 1px solid #c0e0cc;
+  }
+  .kpi-card.miss {
+    background: var(--red-bg);
+    border: 1px solid #f0cccc;
+  }
+  .kpi-card.near {
+    background: var(--amber-bg);
+    border: 1px solid #ead9a8;
+  }
+
+  .kpi-label {
+    font-size: 11px;
+    color: var(--sub);
+    letter-spacing: .04em;
+  }
+  .kpi-row {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .kpi-target {
+    font-size: 12px;
+    color: var(--sub);
+  }
+  .kpi-result {
+    font-size: 17px;
+    font-weight: 500;
+  }
+  .kpi-card.hit .kpi-result { color: var(--green); }
+  .kpi-card.miss .kpi-result { color: var(--red); }
+  .kpi-card.near .kpi-result { color: var(--amber); }
+
+  .kpi-badge {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .06em;
+    padding: 1px 7px;
+    border-radius: 99px;
+    align-self: flex-start;
+  }
+  .kpi-card.hit .kpi-badge { background: #c0e0cc; color: #2a6645; }
+  .kpi-card.miss .kpi-badge { background: #f0cccc; color: #8a2828; }
+  .kpi-card.near .kpi-badge { background: #ead9a8; color: #7a5a10; }
+
+  /* ── Sub heading inside card ── */
+  .sub-heading {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--sub);
+    margin: 16px 0 8px;
+  }
+  .sub-heading:first-child { margin-top: 0; }
+
+  /* ── Goal table ── */
+  .goal-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 13px;
+  }
+  .goal-row:last-child { border-bottom: none; }
+  .goal-name { flex: 1; color: var(--ink); }
+  .goal-val {
+    font-weight: 500;
+    color: var(--sub);
+  }
+
+  /* ── Consult block ── */
+  .consult-card {
+    background: linear-gradient(135deg, var(--why-light) 0%, #faf9f7 60%);
+    border: 1px solid var(--why-hue);
+    border-radius: 12px;
+    padding: 24px 26px;
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  /* ── Divider ── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 40px 0;
+  }
+
+  /* ── Highlight text ── */
+  strong {
+    font-style: normal;
+    font-weight: 500;
+    color: var(--ink);
+    display: inline;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Header -->
+  <header class="header">
+    <p class="header-eyebrow">bright up — 個別面談アンケート</p>
+    <h1 class="header-title">Monthly Review<br><span style="font-style:italic;font-size:24px;">April &amp; May 2026</span></h1>
+    <p class="header-meta">提出者：林　侃南 &nbsp;|&nbsp; 面談日：2026年6月11日</p>
+  </header>
+
+
+  <!-- Q1 -->
+  <section class="section">
+    <p class="section-label">Q 01</p>
+    <h2 class="section-title">4月・5月で意識して変えたこと</h2>
+    <div class="card">
+      <ul class="blist">
+        <li>広告費を若干減らし、行動数のボリュームをUP。オーガニック流入との相乗効果でROASが改善した。</li>
+        <li>2回の販売会で<strong>前半・後半に限定新作を分けて投入</strong>し、後半の購買意欲低下を緩和。後半は限定品が最も売れた。</li>
+        <li>AIを活用し、フィード投稿のボリューム感を大幅に引き上げた。</li>
+        <li>コレクションに合わせてガラス小物を小道具として使用し、<strong>高級感のある世界観</strong>を演出した。</li>
+        <li>新たなショップ（colorip）を立ち上げた。</li>
+      </ul>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- Q2 -->
+  <section class="section">
+    <p class="section-label">Q 02</p>
+    <h2 class="section-title">5月の目標と結果</h2>
+
+    <!-- why. -->
+    <div class="card">
+      <span class="brand-why">why. 🦢</span>
+
+      <p class="sub-heading">数字</p>
+      <div class="kpi-grid">
+        <div class="kpi-card miss">
+          <span class="kpi-label">売上</span>
+          <div class="kpi-row">
+            <span class="kpi-target">¥400,000 →</span>
+            <span class="kpi-result">¥314,765</span>
+          </div>
+          <span class="kpi-badge">未達</span>
+        </div>
+        <div class="kpi-card hit">
+          <span class="kpi-label">計測用チップ</span>
+          <div class="kpi-row">
+            <span class="kpi-target">20点 →</span>
+            <span class="kpi-result">22点</span>
+          </div>
+          <span class="kpi-badge">達成</span>
+        </div>
+        <div class="kpi-card hit">
+          <span class="kpi-label">新規フォロワー</span>
+          <div class="kpi-row">
+            <span class="kpi-target">300人 →</span>
+            <span class="kpi-result">344人</span>
+          </div>
+          <span class="kpi-badge">達成</span>
+        </div>
+      </div>
+
+      <p class="sub-heading" style="margin-top:20px;">行動</p>
+      <div class="kpi-grid">
+        <div class="kpi-card hit">
+          <span class="kpi-label">リール</span>
+          <div class="kpi-row">
+            <span class="kpi-target">15本 →</span>
+            <span class="kpi-result">24本</span>
+          </div>
+          <span class="kpi-badge">達成</span>
+        </div>
+        <div class="kpi-card hit">
+          <span class="kpi-label">フィード</span>
+          <div class="kpi-row">
+            <span class="kpi-target">20投稿 →</span>
+            <span class="kpi-result">36投稿</span>
+          </div>
+          <span class="kpi-badge">達成</span>
+        </div>
+        <div class="kpi-card hit">
+          <span class="kpi-label">ストーリーズ</span>
+          <div class="kpi-row">
+            <span class="kpi-target">毎日 →</span>
+            <span class="kpi-result">毎日</span>
+          </div>
+          <span class="kpi-badge">達成</span>
+        </div>
+        <div class="kpi-card near">
+          <span class="kpi-label">広告費</span>
+          <div class="kpi-row">
+            <span class="kpi-target">¥20,000 →</span>
+            <span class="kpi-result">¥19,879</span>
+          </div>
+          <span class="kpi-badge">概ね達成</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- colorip -->
+    <div class="card">
+      <span class="brand-col">colorip 🌷</span>
+
+      <p class="sub-heading">数字</p>
+      <div class="kpi-grid">
+        <div class="kpi-card hit">
+          <span class="kpi-label">売上</span>
+          <div class="kpi-row">
+            <span class="kpi-target">¥100,000 →</span>
+            <span class="kpi-result">¥188,355</span>
+          </div>
+          <span class="kpi-badge">達成</span>
+        </div>
+        <div class="kpi-card hit">
+          <span class="kpi-label">新規フォロワー</span>
+          <div class="kpi-row">
+            <span class="kpi-target">100人 →</span>
+            <span class="kpi-result">482人</span>
+          </div>
+          <span class="kpi-badge">達成</span>
+        </div>
+      </div>
+
+      <p class="sub-heading" style="margin-top:20px;">行動</p>
+      <div class="kpi-grid">
+        <div class="kpi-card hit">
+          <span class="kpi-label">5/15オープン</span>
+          <div class="kpi-row">
+            <span class="kpi-result" style="font-size:14px;">✓ 実施</span>
+          </div>
+          <span class="kpi-badge">達成</span>
+        </div>
+        <div class="kpi-card hit">
+          <span class="kpi-label">販売会・オーダー会</span>
+          <div class="kpi-row">
+            <span class="kpi-result" style="font-size:14px;">各1回</span>
+          </div>
+          <span class="kpi-badge">達成</span>
+        </div>
+        <div class="kpi-card hit">
+          <span class="kpi-label">リール</span>
+          <div class="kpi-row">
+            <span class="kpi-target">15本 →</span>
+            <span class="kpi-result">18本</span>
+          </div>
+          <span class="kpi-badge">達成</span>
+        </div>
+        <div class="kpi-card hit">
+          <span class="kpi-label">フィード</span>
+          <div class="kpi-row">
+            <span class="kpi-target">20投稿 →</span>
+            <span class="kpi-result">24投稿</span>
+          </div>
+          <span class="kpi-badge">達成</span>
+        </div>
+        <div class="kpi-card hit">
+          <span class="kpi-label">広告費</span>
+          <div class="kpi-row">
+            <span class="kpi-target">¥10,000 →</span>
+            <span class="kpi-result">¥10,717</span>
+          </div>
+          <span class="kpi-badge">達成</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- why. 未達原因 -->
+    <div class="card" style="border-left: 3px solid var(--why-deep); background: var(--why-light);">
+      <p class="sub-heading" style="color: var(--why-deep);">why. 売上未達の考察</p>
+      <ul class="blist">
+        <li>前月比ほぼ横ばい。前月コレクションとの<strong>単価差2〜3,000円</strong>の影響で、注文数・オプション追加数は増えたが金額は比例しなかった。</li>
+        <li>投稿ボリュームを増やしリーチ・閲覧は増加したにもかかわらず、<strong>フィードリーチが激減しショップ流入も減少</strong>。「知ってもらえたけど、購買意欲まで繋げるコンテンツが少なかった」可能性。</li>
+      </ul>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- Q3 -->
+  <section class="section">
+    <p class="section-label">Q 03</p>
+    <h2 class="section-title">6月に力を入れたいこと</h2>
+    <div class="card">
+      <ul class="blist">
+        <li>why. 公式LINE の導入</li>
+        <li>部屋を撮影できるよう片付け・整備する</li>
+        <li>colorip の広告費を ¥30,000 に増額してテストする</li>
+      </ul>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- Q4 -->
+  <section class="section">
+    <p class="section-label">Q 04</p>
+    <h2 class="section-title">6月の目標</h2>
+
+    <div class="card">
+      <span class="brand-why">why. 🦢</span>
+      <p class="sub-heading">数字</p>
+      <div class="goal-row"><span class="goal-name">売上</span><span class="goal-val">¥300,000</span></div>
+      <div class="goal-row"><span class="goal-name">新規フォロワー</span><span class="goal-val">200人</span></div>
+      <p class="sub-heading" style="margin-top:16px;">行動</p>
+      <div class="goal-row"><span class="goal-name">リール</span><span class="goal-val">10本</span></div>
+      <div class="goal-row"><span class="goal-name">フィード</span><span class="goal-val">12投稿</span></div>
+      <div class="goal-row"><span class="goal-name">ストーリーズ</span><span class="goal-val">毎日</span></div>
+      <div class="goal-row"><span class="goal-name">広告費</span><span class="goal-val">¥15,000</span></div>
+      <div class="goal-row"><span class="goal-name">公式LINE</span><span class="goal-val">試験導入</span></div>
+    </div>
+
+    <div class="card">
+      <span class="brand-col">colorip 🌷</span>
+      <p class="sub-heading">数字</p>
+      <div class="goal-row"><span class="goal-name">売上</span><span class="goal-val">¥300,000</span></div>
+      <div class="goal-row"><span class="goal-name">新規フォロワー</span><span class="goal-val">300人</span></div>
+      <p class="sub-heading" style="margin-top:16px;">行動</p>
+      <div class="goal-row"><span class="goal-name">販売会・オーダー会</span><span class="goal-val">各1回</span></div>
+      <div class="goal-row"><span class="goal-name">リール</span><span class="goal-val">20本</span></div>
+      <div class="goal-row"><span class="goal-name">フィード</span><span class="goal-val">20投稿</span></div>
+      <div class="goal-row"><span class="goal-name">広告費</span><span class="goal-val">¥30,000</span></div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- Q5 -->
+  <section class="section">
+    <p class="section-label">Q 05</p>
+    <h2 class="section-title">ご相談</h2>
+    <div class="consult-card">
+      <p>why.は、ドンっと大きく伸びなかったのは、価格への納得感とか、世界観作りみたいなところが弱かったり、コンセプトが自分の中でブレブレだったりするところがあるので、改めて見直しが必要だと感じています。</p>
+      <br>
+      <p>客観的に花さんからみてwhy.の世界観は、どう見えていますか？また、花さんからみて、why.のアカウントに違和感はありますでしょうか？</p>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
